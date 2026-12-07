@@ -58,6 +58,10 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/**", "/api/v1/categorias/**", "/api/v1/blogs/**").hasRole("ADMIN")
                 .requestMatchers("/api/v1/mensajes-contacto/**").hasRole("ADMIN")
 
+                // Perfil propio: Cualquier usuario autenticado (CLIENTE, VENDEDOR, ADMIN) puede ver y editar su perfil
+                .requestMatchers("/api/v1/usuarios/perfil/**").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/usuarios/*").authenticated()
+
                 // Gestión de Usuarios y Administradores: Exclusivo ADMIN
                 .requestMatchers("/api/v1/usuarios/**").hasRole("ADMIN")
 

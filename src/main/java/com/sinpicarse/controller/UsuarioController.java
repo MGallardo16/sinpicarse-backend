@@ -1,5 +1,4 @@
 package com.sinpicarse.controller;
-
 import com.sinpicarse.dto.RegistroRequest;
 import com.sinpicarse.model.Rol;
 import com.sinpicarse.model.Usuario;
@@ -16,7 +15,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/v1/usuarios")
 @RequiredArgsConstructor
-@Tag(name = "Usuarios y Administradores", description = "Gestión de cuentas del sistema (Solo ADMIN)")
+@Tag(name = "Usuarios y Administradores", description = "Gestión de cuentas y perfiles")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -25,6 +24,12 @@ public class UsuarioController {
     @Operation(summary = "Listar todos los usuarios registrados (Solo ADMIN)")
     public ResponseEntity<List<Usuario>> listarTodos() {
         return ResponseEntity.ok(usuarioService.listarTodos());
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Obtener perfil de un usuario por ID")
+    public ResponseEntity<Usuario> obtenerPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(usuarioService.obtenerPorId(id));
     }
 
     @PostMapping
@@ -44,6 +49,12 @@ public class UsuarioController {
         return ResponseEntity.ok(
                 usuarioService.actualizarPerfil(id, request.getNombre(), request.getCorreo(), request.getPassword())
         );
+    }
+
+    @PutMapping("/perfil/{id}")
+    @Operation(summary = "Actualizar datos propios de Cliente o Vendedor")
+    public ResponseEntity<Usuario> actualizarDatosPropios(@PathVariable Long id, @RequestBody Map<String, String> datos) {
+        return ResponseEntity.ok(usuarioService.actualizarDatosPropios(id, datos));
     }
 
     @DeleteMapping("/{id}")
