@@ -65,8 +65,13 @@ public class SecurityConfig {
                 // Gestión de Usuarios y Administradores: Exclusivo ADMIN
                 .requestMatchers("/api/v1/usuarios/**").hasRole("ADMIN")
 
+                                //ruta de pago de webpay
+                .requestMatchers("/api/v1/pagos/**").permitAll()
+
+            
                 // Cualquier otra petición requiere autenticación
                 .anyRequest().authenticated()
+                
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
