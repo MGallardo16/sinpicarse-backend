@@ -1,5 +1,6 @@
 package com.sinpicarse.model;
 
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -27,4 +28,10 @@ public class Usuario {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Rol rol;
+
+    private String calle;
+    private String departamento;
+    private String region;
+    private String comuna;
+    private String telefono;
 }

@@ -58,11 +58,20 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.DELETE, "/api/v1/productos/**", "/api/v1/categorias/**", "/api/v1/blogs/**").hasRole("ADMIN")
                 .requestMatchers("/api/v1/mensajes-contacto/**").hasRole("ADMIN")
 
+                // Perfil propio: Cualquier usuario autenticado (CLIENTE, VENDEDOR, ADMIN) puede ver y editar su perfil
+                .requestMatchers("/api/v1/usuarios/perfil/**").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/usuarios/*").authenticated()
+
                 // Gestión de Usuarios y Administradores: Exclusivo ADMIN
                 .requestMatchers("/api/v1/usuarios/**").hasRole("ADMIN")
 
+                                //ruta de pago de webpay
+                .requestMatchers("/api/v1/pagos/**").permitAll()
+
+            
                 // Cualquier otra petición requiere autenticación
                 .anyRequest().authenticated()
+                
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
@@ -72,7 +81,11 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:3000", "https://cheery-sable-eb8a1f.netlify.app"));
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:5173",
+            "http://localhost:3000",
+            "https://unrivaled-florentine-16f03b.netlify.app"
+        ));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         configuration.setAllowCredentials(true);
