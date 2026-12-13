@@ -73,6 +73,11 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
                 
             )
+            .addFilterBefore((request, response, chain) -> {
+                jakarta.servlet.http.HttpServletResponse res = (jakarta.servlet.http.HttpServletResponse) response;
+                res.setHeader("Access-Control-Allow-Private-Network", "true");
+                chain.doFilter(request, response);
+            }, UsernamePasswordAuthenticationFilter.class)
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
@@ -87,7 +92,8 @@ public class SecurityConfig {
             "https://cheery-sable-eb8a1f.netlify.app"
         ));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "Access-Control-Request-Private-Network"));
+        configuration.addExposedHeader("Access-Control-Allow-Private-Network");
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
